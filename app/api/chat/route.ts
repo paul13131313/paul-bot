@@ -67,7 +67,8 @@ export async function POST(req: NextRequest) {
     const { messages } = await req.json();
 
     const stream = anthropic.messages.stream({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-sonnet-5-5",
+      ...({ thinking: { type: "between_tools" } } as object),
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       messages,

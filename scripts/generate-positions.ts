@@ -13,7 +13,8 @@ async function main() {
     .join("\n");
 
   const message = await client.messages.create({
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-5-5",
+    ...({ thinking: { type: "between_tools" } } as object),
     max_tokens: 8192,
     messages: [
       {
