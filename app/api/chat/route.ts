@@ -88,7 +88,8 @@ export async function POST(req: NextRequest) {
 
         stream.on("error", (error) => {
           console.error("Stream error:", error);
-          controller.error(error);
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: String(error) })}\n\n`));
+          controller.close();
         });
       },
     });
